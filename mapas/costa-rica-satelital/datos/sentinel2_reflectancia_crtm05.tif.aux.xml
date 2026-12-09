@@ -1,0 +1,38 @@
+<PAMDataset>
+  <PAMRasterBand band="1">
+    <Metadata>
+      <MDI key="STATISTICS_MAXIMUM">10001</MDI>
+      <MDI key="STATISTICS_MEAN">329.9578783311</MDI>
+      <MDI key="STATISTICS_MINIMUM">1</MDI>
+      <MDI key="STATISTICS_STDDEV">290.63475149707</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">77.36</MDI>
+    </Metadata>
+  </PAMRasterBand>
+  <PAMRasterBand band="2">
+    <Metadata>
+      <MDI key="STATISTICS_MAXIMUM">10001</MDI>
+      <MDI key="STATISTICS_MEAN">492.38571307924</MDI>
+      <MDI key="STATISTICS_MINIMUM">67</MDI>
+      <MDI key="STATISTICS_STDDEV">317.60017667968</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">77.36</MDI>
+    </Metadata>
+  </PAMRasterBand>
+  <PAMRasterBand band="3">
+    <Metadata>
+      <MDI key="STATISTICS_MAXIMUM">10001</MDI>
+      <MDI key="STATISTICS_MEAN">405.19663961605</MDI>
+      <MDI key="STATISTICS_MINIMUM">44</MDI>
+      <MDI key="STATISTICS_STDDEV">270.21533561888</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">77.36</MDI>
+    </Metadata>
+  </PAMRasterBand>
+  <PAMRasterBand band="4">
+    <Metadata>
+      <MDI key="STATISTICS_MAXIMUM">14</MDI>
+      <MDI key="STATISTICS_MEAN">6.6677573924267</MDI>
+      <MDI key="STATISTICS_MINIMUM">1</MDI>
+      <MDI key="STATISTICS_STDDEV">2.7914262168447</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">77.36</MDI>
+    </Metadata>
+  </PAMRasterBand>
+</PAMDataset>

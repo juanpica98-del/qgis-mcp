@@ -92,6 +92,17 @@ def color_natural(src=REFL, dst=RGB):
     lum = x.mean(axis=0, keepdims=True)
     x = np.clip(lum + (x - lum) * 1.25, 0, 1)                    # +25 % saturación
     out8 = np.where(valid, np.clip(x * 254 + 1, 1, 255), 0).astype("uint8")
+    # Huecos pequeños (nubes persistentes en todas las fechas): interpolación desde los bordes, máx. 1,6 km
+    mem = gdal.GetDriverByName("MEM").Create("", ds.RasterXSize, ds.RasterYSize, 4, gdal.GDT_Byte)
+    for i in range(3):
+        mem.GetRasterBand(i + 1).WriteArray(out8[i])
+    mask = gdal.GetDriverByName("MEM").Create("", ds.RasterXSize, ds.RasterYSize, 1, gdal.GDT_Byte)
+    mask.GetRasterBand(1).WriteArray(valid.astype("uint8"))
+    for i in range(3):
+        gdal.FillNodata(mem.GetRasterBand(i + 1), mask.GetRasterBand(1), 10, 0)
+    filled = np.stack([mem.GetRasterBand(i + 1).ReadAsArray() for i in range(3)])
+    valid = filled.min(axis=0) > 0
+    out8 = np.where(valid, filled, 0).astype("uint8")
 
     drv = gdal.GetDriverByName("GTiff")
     o = drv.Create(dst, ds.RasterXSize, ds.RasterYSize, 4, gdal.GDT_Byte,
@@ -109,8 +120,6 @@ def color_natural(src=REFL, dst=RGB):
                    "composición mediana sin nubes", "TIFFTAG_COPYRIGHT": "Contiene datos modificados de "
                    "Copernicus Sentinel (ESA)"})
     o = None
-    gdal.Translate(dst + ".tmp", dst, creationOptions=["COMPRESS=DEFLATE", "TILED=YES", "COPY_SRC_OVERVIEWS=YES"])
-    os.replace(dst + ".tmp", dst)
     o = gdal.Open(dst, gdal.GA_Update)
     o.BuildOverviews("AVERAGE", [2, 4, 8, 16])
     o = None
@@ -144,6 +153,7 @@ def construir_capas(project):
     L["img"] = im = QgsRasterLayer(RGB, "Sentinel-2 color natural (B4-B3-B2)")
     assert im.isValid()
     r = QgsMultiBandColorRenderer(im.dataProvider(), 1, 2, 3)
+    r.setAlphaBand(4)                                   # banda alfa: sin dato = transparente
     for setter, band in ((r.setRedContrastEnhancement, 1), (r.setGreenContrastEnhancement, 2),
                          (r.setBlueContrastEnhancement, 3)):
         ce = QgsContrastEnhancement(Qgis.DataType.Byte)
@@ -159,6 +169,11 @@ def construir_capas(project):
     L["velo"] = ve = blayer("vecinos", "Velo países vecinos")
     ve.setRenderer(QgsSingleSymbolRenderer(fill("#000000")))
     ve.setOpacity(0.38)
+
+    # Máscara de mar: las escenas de distintas fechas dejan costuras de brillo en el agua; el mar se
+    # dibuja con un tono uniforme y la imagen se ve sólo sobre tierra firme.
+    L["mar"] = mar_l = blayer("oceano", "Mar")
+    mar_l.setRenderer(QgsSingleSymbolRenderer(fill(OCEANO)))
 
     L["provincias"] = p = blayer("provincias", "Límite provincial")
     p.setRenderer(QgsSingleSymbolRenderer(fill("transparent", "#ffffff", 0.3)))
@@ -252,12 +267,12 @@ def construir_capas(project):
     from qgis.core import QgsSimpleLineSymbolLayer
     lint.appendSymbolLayer(QgsSimpleLineSymbolLayer(QColor("#ffd24a"), 0.5))
     for key, title, sym in (("ley_int", "Límite internacional", lint),
-                            ("ley_prov", "Límite provincial", line("#ffffff", 0.3, "2;1.2"))):
+                            ("ley_prov", "Límite provincial", line("#6d6d6d", 0.35, "2;1.2"))):
         lyr = QgsVectorLayer("LineString?crs=EPSG:5367", title, "memory")
         lyr.setRenderer(QgsSingleSymbolRenderer(sym))
         L[key] = lyr
 
-    order = ["rotulos", "ciudades", "pais", "provincias", "velo", "img", "vecinos", "ca", "sombra_coco",
+    order = ["rotulos", "ciudades", "pais", "provincias", "mar", "velo", "img", "vecinos", "ca", "sombra_coco",
              "mde_coco", "ley_int", "ley_prov"]
     for k in order:
         project.addMapLayer(L[k], False)
@@ -288,7 +303,7 @@ def construir_layout(project, L, per):
     m.attemptMove(QgsLayoutPoint(mx, my, MM))
     m.attemptResize(QgsLayoutSize(mw, mh, MM))
     m.setCrs(CRS)
-    m.setLayers([L[k] for k in ("rotulos", "ciudades", "pais", "provincias", "velo", "img", "vecinos")])
+    m.setLayers([L[k] for k in ("rotulos", "ciudades", "pais", "provincias", "mar", "velo", "img", "vecinos")])
     m.setKeepLayerSet(True)
     m.setBackgroundColor(QColor(OCEANO))
     m.zoomToExtent(cont)
@@ -311,14 +326,14 @@ def construir_layout(project, L, per):
     caja.setShapeType(QgsLayoutItemShape.Shape.Rectangle)
     caja.setSymbol(fill("255,255,255,215"))
     layout.addLayoutItem(caja)
-    caja.attemptMove(QgsLayoutPoint(mx + 2.5, my + mh - 38.5, MM))
-    caja.attemptResize(QgsLayoutSize(60, 36, MM))
+    caja.attemptMove(QgsLayoutPoint(mx + 2.5, my + mh - 23.5, MM))
+    caja.attemptResize(QgsLayoutSize(72, 21, MM))
 
     na = QgsLayoutItemPicture(layout)
     na.setPicturePath(os.path.join(QgsApp.pkgDataPath(), "svg", "arrows", "NorthArrow_02.svg"))
     layout.addLayoutItem(na)
-    na.attemptResize(QgsLayoutSize(11, 14, MM))
-    na.attemptMove(QgsLayoutPoint(mx + 5, my + mh - 36, MM))
+    na.attemptResize(QgsLayoutSize(10, 13, MM))
+    na.attemptMove(QgsLayoutPoint(mx + 61, my + mh - 21.5, MM))
     na.setLinkedMap(m)
     na.setNorthMode(QgsLayoutItemPicture.NorthMode.GridNorth)
 

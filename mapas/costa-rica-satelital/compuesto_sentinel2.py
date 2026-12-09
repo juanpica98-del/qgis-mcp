@@ -135,6 +135,7 @@ def main():
     ap.add_argument("--res", type=int, default=160)
     ap.add_argument("--max-escenas", type=int, default=14)
     ap.add_argument("--max-nubes", type=float, default=85)
+    ap.add_argument("--rehacer", action="store_true", help="recalcular aunque exista trabajo/<mosaico>.tif")
     ap.add_argument("--ne", default=os.environ.get("NE_COUNTRIES", ""))
     a = ap.parse_args()
     os.makedirs(WORK, exist_ok=True)
@@ -183,7 +184,14 @@ def main():
             print(f"  {t}: sin escenas útiles")
             continue
         print(f"  {t}: {len(sel)} escenas (nubes {sel[0]['cloud']:.0f}–{sel[-1]['cloud']:.0f} %)", flush=True)
-        path, pct = compuesto_tile(t, sel, a.res)
+        cache = os.path.join(WORK, f"{t}.tif")
+        if os.path.exists(cache) and not a.rehacer:   # mosaico ya calculado: se reutiliza
+            _ds = gdal.Open(cache)
+            cnt = _ds.GetRasterBand(4).ReadAsArray()
+            _ds = None
+            path, pct = cache, float((cnt > 0).mean() * 100)
+        else:
+            path, pct = compuesto_tile(t, sel, a.res)
         if path:
             paths.append(path)
             fechas += [i["date"] for i in sel]
@@ -198,7 +206,7 @@ def main():
                   dstNodata=0, creationOptions=["COMPRESS=DEFLATE", "TILED=YES"])
         vrt_list.append(o)
     # Los mosaicos con más observaciones válidas quedan encima
-    vrt_list.sort(key=lambda p: resumen[os.path.basename(p)[:6]]["cobertura_valida_pct"])
+    vrt_list.sort(key=lambda p: resumen[os.path.basename(p)[:5]]["cobertura_valida_pct"])
     refl = os.path.join(OUT, "sentinel2_reflectancia_crtm05.tif")
     gdal.Warp(refl, vrt_list, dstSRS="EPSG:5367", xRes=a.res, yRes=a.res, srcNodata=0, dstNodata=0,
               creationOptions=["COMPRESS=DEFLATE", "PREDICTOR=2", "TILED=YES", "BIGTIFF=IF_SAFER"])
