@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "civil3d": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/juanpica98-del/qgis-mcp#subdirectory=civil3d-mcp/mcp_server",
+        "civil3d-mcp"
+      ],
+      "env": {
+        "CIVIL3D_MCP_PORT": "9877",
+        "CIVIL3D_MCP_TIMEOUT": "600"
+      }
+    }
+  }
+}

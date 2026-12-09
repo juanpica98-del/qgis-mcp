@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pruebas de la lógica pura del complemento (JSON y cálculo de áreas); no necesitan Civil 3D. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);NU1505;MSB3270</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../plugin/Civil3DMcp.csproj" SetTargetFramework="TargetFramework=net8.0-windows" />
+  </ItemGroup>
+</Project>

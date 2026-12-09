@@ -12,6 +12,13 @@ Claude ──stdio/MCP──▶ qgis-mcp (Python) ──TCP JSON 127.0.0.1:9876�
 abre un `QTcpServer` en el bucle de eventos de Qt, y cada comando se ejecuta allí, sin hilos de Python.
 El servidor MCP es un proceso ligero e independiente que no necesita importar `qgis`.
 
+
+## Civil 3D MCP (nuevo)
+
+En [`civil3d-mcp/`](civil3d-mcp/) hay un servidor MCP equivalente para **Autodesk Civil 3D 2023–2026**
+(73 herramientas: puntos, superficies, ejes, perfiles, obras lineales, secciones, volúmenes y redes).
+Instrucciones en [civil3d-mcp/README.md](civil3d-mcp/README.md).
+
 ## Instalación
 
 ### 1. Complemento en QGIS 4.x

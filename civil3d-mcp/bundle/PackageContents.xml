@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autocarga de Civil 3D: copie la carpeta Civil3DMcp.bundle en %APPDATA%\Autodesk\ApplicationPlugins -->
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" ProductType="Application"
+                    Name="Civil 3D MCP" AppVersion="1.0.0"
+                    Description="Puente MCP entre Claude y Autodesk Civil 3D"
+                    Author="qgis-mcp" Icon="" HelpFile=""
+                    ProductCode="{6B1E3C1A-2F4D-4B8E-9C7A-1D3E5F7A9B21}"
+                    UpgradeCode="{8C2F4D2B-3A5E-4C9F-AD8B-2E4F6A8BAC32}">
+  <CompanyDetails Name="qgis-mcp" Url="https://github.com/juanpica98-del/qgis-mcp" />
+  <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.2" SeriesMax="R25.9" />
+  <!-- Civil 3D 2023 (R24.2) y 2024 (R24.3): .NET Framework 4.8 -->
+  <Components Description="Civil 3D 2023-2024">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.2" SeriesMax="R24.3" />
+    <ComponentEntry AppName="Civil3DMcp" Version="1.0.0" ModuleName="./Contents/net48/Civil3DMcp.dll"
+                    AppDescription="Puente MCP (Claude)" LoadOnAutoCADStartup="True" />
+  </Components>
+  <!-- Civil 3D 2025 (R25.0) y 2026 (R25.1): .NET 8 -->
+  <Components Description="Civil 3D 2025-2026">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.9" />
+    <ComponentEntry AppName="Civil3DMcp" Version="1.0.0" ModuleName="./Contents/net8/Civil3DMcp.dll"
+                    AppDescription="Puente MCP (Claude)" LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>
