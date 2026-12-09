@@ -1,0 +1,15 @@
+[general]
+name=QGIS MCP
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Puente entre QGIS y Claude (Model Context Protocol): expone ~80 operaciones SIG.
+about=Abre un servidor TCP local (127.0.0.1) que recibe comandos JSON del servidor MCP "qgis-mcp" y los ejecuta en QGIS: capas, SRC, simbología, atributos, edición, geoprocesamiento, ráster y diseñador de impresión.
+version=1.0.0
+author=QGIS MCP
+email=noreply@example.com
+category=Plugins
+tags=mcp,claude,ai,llm,automation,processing
+experimental=False
+hasProcessingProvider=no
+icon=icon.svg

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "qgis": {
+      "command": "uv",
+      "args": ["run", "--directory", "/RUTA/A/qgis-mcp/mcp_server", "qgis-mcp"],
+      "env": {
+        "QGIS_MCP_PORT": "9876",
+        "QGIS_MCP_TOKEN": "",
+        "QGIS_MCP_TIMEOUT": "600"
+      }
+    }
+  }
+}
