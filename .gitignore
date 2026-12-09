@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
-qgis_mcp_plugin.zip
+/qgis_mcp_plugin.zip

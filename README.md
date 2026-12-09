@@ -15,9 +15,8 @@ El servidor MCP es un proceso ligero e independiente que no necesita importar `q
 ## Instalación
 
 ### 1. Complemento en QGIS 4.x
-```bash
-./build_plugin_zip.sh
-```
+El ZIP listo para instalar está en [`dist/qgis_mcp_plugin.zip`](dist/qgis_mcp_plugin.zip): ábrelo en GitHub y
+pulsa el botón de descarga. También puedes regenerarlo con `./build_plugin_zip.sh`, que lo deja en la raíz.
 En QGIS, abre **Complementos › Administrar e instalar › Instalar a partir de ZIP** y elige `qgis_mcp_plugin.zip`.
 Después pulsa el botón **"Servidor MCP (Claude)"** de la barra de herramientas. El mensaje
 *"Servidor activo en 127.0.0.1:9876"* confirma que está escuchando.
