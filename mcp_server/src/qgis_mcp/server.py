@@ -696,6 +696,21 @@ def list_layouts() -> dict:
     return _call("list_layouts", {})
 
 
+@mcp.tool(annotations=RO)
+def list_printers() -> dict:
+    """Impresoras instaladas en el equipo donde corre QGIS (y cuál es la predeterminada)."""
+    return _call("list_printers", {})
+
+
+@mcp.tool(annotations=WEB)
+def print_layout(layout_name: str, printer_name: Optional[str] = None, copies: int = 1, dpi: int = 300,
+                 color: bool = True, duplex: bool = False) -> dict:
+    """Imprime una composición en papel (tamaño y orientación los de la composición, escala real).
+    Sin printer_name usa la predeterminada. 'pdf:C:/ruta/mapa.pdf' imprime a un archivo PDF.
+    Confirme con el usuario la impresora y el número de copias antes de imprimir."""
+    return _call("print_layout", dict(locals()))
+
+
 @mcp.tool(annotations=EDIT)
 def export_existing_layout(layout_name: str, output_path: str, dpi: int = 300) -> dict:
     """Exporta una composición ya existente (p.ej. diseñada a mano por el usuario) a PDF o imagen."""

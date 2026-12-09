@@ -224,6 +224,9 @@ call("export_map_layout", output_path=os.path.join(TMP, "mapa.pdf"), title="Mapa
 call("export_map_layout", output_path=os.path.join(TMP, "mapa.png"), title="Mapa PNG", dpi=100,
      orientation="portrait", extent_layer="zonas")
 call("list_layouts")
+call("list_printers")
+call("print_layout", layout_name="Mapa PNG", printer_name="pdf:" + os.path.join(TMP, "impreso.pdf"))
+call("print_layout", layout_name="no existe", expect_error=True)
 call("export_existing_layout", layout_name="Mapa PNG", output_path=os.path.join(TMP, "mapa2.png"), dpi=72)
 call("execute_pyqgis", code="result = 1", expect_error=True)
 os.environ["QGIS_MCP_ALLOW_EXEC"] = "1"

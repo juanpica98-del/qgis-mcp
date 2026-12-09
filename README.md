@@ -1,7 +1,7 @@
 # QGIS MCP: Claude controlando QGIS 4.x
 
 Servidor MCP (Model Context Protocol) que permite a Claude (Desktop o Code) operar **QGIS 4.x**
-(Qt6; también QGIS 3.34+ con Qt5). Expone **84 herramientas** que cubren las 50 funciones más usadas
+(Qt6; también QGIS 3.34+ con Qt5). Expone **86 herramientas** que cubren las 50 funciones más usadas
 de QGIS, además de acceso a toda la Caja de herramientas de Processing.
 
 ```
@@ -87,10 +87,13 @@ claude mcp add qgis -- uv run --directory /RUTA/A/qgis-mcp/mcp_server qgis-mcp
 | 47 | Curvas de nivel | `contours` |
 | 48 | Estadísticas zonales | `zonal_statistics`, `raster_statistics`, `sample_raster_at_points` |
 | 49 | Interpolación | `interpolate` (IDW / TIN) |
-| 50 | Diseñador de impresión | `export_map_layout`, `export_existing_layout`, `list_layouts` |
+| 50 | Diseñador de impresión e impresión | `export_map_layout`, `export_existing_layout`, `list_layouts`, `list_printers`, `print_layout` |
 | + | Vista previa para Claude | `render_map_image`: devuelve un PNG que Claude *ve* |
 | + | Caja de herramientas | `list_processing_algorithms`, `describe_processing_algorithm`, `run_processing_algorithm` |
 | + | Avanzado (opcional) | `execute_pyqgis` |
+
+## Ejemplo incluido
+[`mapas/costa-rica/`](mapas/costa-rica/): mapa de Costa Rica georreferenciado (CRTM05) listo para imprimir.
 
 ## Ejemplos de peticiones a Claude
 - "Carga `municipios.gpkg` y `colegios.csv` (lon/lat), cuenta los colegios por municipio y haz un mapa
@@ -115,7 +118,7 @@ claude mcp add qgis -- uv run --directory /RUTA/A/qgis-mcp/mcp_server qgis-mcp
 
 ## Pruebas
 ```bash
-# 124 llamadas reales contra QGIS sin interfaz (usa el Python que trae QGIS)
+# 127 llamadas reales contra QGIS sin interfaz (usa el Python que trae QGIS)
 QT_QPA_PLATFORM=offscreen python3 tests/test_headless.py
 # Extremo a extremo: cliente MCP → qgis-mcp → TCP → QGIS (requiere qgis-mcp instalado)
 python tests/test_e2e.py

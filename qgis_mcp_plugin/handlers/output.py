@@ -316,6 +316,55 @@ def list_layouts():
     return {"layouts": [l.name() for l in project().layoutManager().layouts()]}
 
 
+# Impresión ----------------------------------------------------------------- #
+def list_printers():
+    """Impresoras instaladas en el sistema operativo y la predeterminada."""
+    from qgis.PyQt.QtPrintSupport import QPrinterInfo
+    return {"printers": list(QPrinterInfo.availablePrinterNames()),
+            "default": QPrinterInfo.defaultPrinterName() or None}
+
+
+def print_layout(layout_name, printer_name=None, copies=1, dpi=300, color=True, duplex=False):
+    """Envía una composición a la impresora (papel y orientación según la composición).
+
+    printer_name: nombre de list_printers (vacío = predeterminada). 'pdf:/ruta/archivo.pdf' imprime a PDF."""
+    from qgis.PyQt.QtPrintSupport import QPrinter, QPrinterInfo
+
+    layout = project().layoutManager().layoutByName(layout_name)
+    if layout is None:
+        raise BridgeError(f"No existe la composición '{layout_name}'. Use list_layouts.")
+    printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+    if printer_name and printer_name.lower().startswith("pdf:"):
+        path = os.path.expanduser(printer_name[4:])
+        output(path)
+        printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat)
+        printer.setOutputFileName(path)
+        target = path
+    else:
+        names = list(QPrinterInfo.availablePrinterNames())
+        if not names:
+            raise BridgeError("No hay impresoras instaladas en este equipo.")
+        name = printer_name or QPrinterInfo.defaultPrinterName() or names[0]
+        if name not in names:
+            raise BridgeError(f"Impresora '{name}' no encontrada. Disponibles: {names}")
+        printer.setPrinterName(name)
+        target = name
+    printer.setCopyCount(max(1, int(copies)))
+    printer.setColorMode(QPrinter.ColorMode.Color if color else QPrinter.ColorMode.GrayScale)
+    if duplex:
+        printer.setDuplex(QPrinter.DuplexMode.DuplexAuto)
+    printer.setFullPage(True)  # sin márgenes extra del controlador: la escala impresa es la real
+
+    QCoreApplication.processEvents()
+    settings = QgsLayoutExporter.PrintExportSettings()
+    settings.dpi = int(dpi)
+    res = QgsLayoutExporter(layout).print(printer, settings)
+    if res != QgsLayoutExporter.ExportResult.Success:
+        raise BridgeError(f"La impresión falló (código {int(res)}).")
+    return {"layout": layout_name, "printer": target, "copies": printer.copyCount(), "dpi": int(dpi),
+            "note": "Para conservar la escala, la impresora debe imprimir al 100 % (sin 'ajustar a página')."}
+
+
 def export_existing_layout(layout_name, output_path, dpi=300):
     layout = project().layoutManager().layoutByName(layout_name)
     if layout is None:
