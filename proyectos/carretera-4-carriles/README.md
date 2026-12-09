@@ -25,7 +25,7 @@ movimiento de tierras y diagrama de masas. Las salidas se importan en Civil 3D (
 | Archivo | Descripción |
 |---|---|
 | [`salidas/planos_carretera.pdf`](salidas/planos_carretera.pdf) | 15 hojas A3: planta, secciones típicas, perfil longitudinal con guitarra, secciones cada 100 m, áreas y diagrama de masas |
-| [`salidas/memoria_de_calculo.md`](salidas/memoria_de_calculo.md) | Criterios AASHTO, curvas, peralte, PVI, verificaciones, taludes, volúmenes |
+| [`salidas/memoria_de_calculo.pdf`](salidas/memoria_de_calculo.pdf) ([.md](salidas/memoria_de_calculo.md)) | Criterios AASHTO, curvas, peralte, PVI, verificaciones, taludes, volúmenes |
 | `salidas/carretera.xml` | LandXML 1.2: superficies *Terreno* y *Diseño - Rasante*, eje, perfil de terreno y rasante. En Civil 3D: **Insertar › LandXML** |
 | `salidas/carretera.dxf` | Planta 3D (eje, bordes, chaflanes, cunetas), curvas de nivel, perfil y secciones; capas `C-*` |
 | [`salidas/receta_civil3d_mcp.md`](salidas/receta_civil3d_mcp.md) | Pasos para crear la obra lineal nativa (ensamblaje, corredor, secciones, volúmenes) con [civil3d-mcp](../../civil3d-mcp) |
