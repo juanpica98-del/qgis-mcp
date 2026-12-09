@@ -1,0 +1,4 @@
+curva,radio,e,Lr,Lt,bombeo_normal_entrada,peralte_total_desde,peralte_total_hasta,bombeo_normal_salida,giro
+1,450.0,0.061,60,19.67,1+963.00,2+042.67,2+208.09,2+287.77,derecha
+2,450.0,0.061,60,19.67,4+161.01,4+240.68,4+407.28,4+486.95,izquierda
+3,450.0,0.061,60,19.67,6+397.82,6+477.49,6+640.95,6+720.62,derecha
